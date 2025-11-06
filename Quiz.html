@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CHEMICAL BONDS ARENA — เกมควิซพันธะเคมีสุดเร้าใจ</title>
+    <meta name="description"
+        content="เกมควิซพันธะเคมีสำหรับฝึกและทดสอบความรู้ พร้อมระบบ Streak/Power-ups/Leaderboard ในไฟล์เดียว" />
+    <link rel="icon" type="image/png" href="img/Logoweb.png">
+    <link rel="stylesheet" href="Quiz.css">
+</head>
+
+<body>
+    <div class="wrap">
+        <header class="site">
+            <div class="brand">
+                <div class="logo" aria-hidden="true"></div>
+                <div>
+                    <h1>CHEMICAL BONDS ARENA</h1>
+                    <small>เกมควิซพันธะเคมี: เร็ว ดุเดือด สนุก มีพาวเวอร์อัป 🎮</small>
+                </div>
+            </div>
+            <div class="toolbar">
+                <a href="CH1.html" class="btn">Learning</a>
+                <a href="chapter2.html" class="btn">Workspace</a>
+                <button class="btn ghost" id="btnPause" style="display:none;">หยุดเกม</button>
+                <button class="btn danger" id="btnBackToMenu" style="display:none;">กลับเมนู</button>
+                <button class="btn ghost" id="btnSettings">ตั้งค่า</button>
+                <button class="btn ghost" id="btnHelp">วิธีเล่น</button>
+                <button class="btn warn" id="btnReset">รีเซ็ตข้อมูล</button>
+            </div>
+        </header>
+
+        <section class="panel start" id="startPanel">
+            <p>ยินดีต้อนรับสู่ <strong>Chemical Bonds Arena</strong> — สนามแข่งขันตอบคำถามเคมีที่ผสมความรู้กับความมันส์!
+                เก็บคอมโบ สะสมพาวเวอร์อัป สู้กับเวลา และไต่
+                อันดับลีดเดอร์บอร์ด 🧪⚡</p>
+            <div class="features">
+                <div class="chip"><i>⚡</i> สถานะ + ตัวคูณคะแนน</div>
+                <div class="chip"><i>🧠</i> 50/50, Hint, Freeze, Skip</div>
+                <div class="chip"><i>🎵</i> ดนตรี/เสียงเอฟเฟกต์</div>
+                <div class="chip"><i>🏆</i> ถ้วยรางวัล & สถิติสะสม</div>
+                <div class="chip"><i>👾</i> ธีมสีใหม่ๆ</div>
+            </div>
+            <div class="mode-select" id="modeSelectPanel">
+                <h2>เลือกโหมดเกม</h2>
+                <button class="btn primary" id="startTimedQuiz">
+                    โหมดควิซจับเวลา
+                    <small>ตอบคำถามเคมีให้เร็วที่สุดเพื่อสะสมคะแนน</small>
+                </button>
+                <button class="btn primary" id="startChapter3Quiz" onclick="window.location.href='tutorial.html'">
+                    โหมดธรรมดา
+                    <small>ตอบคำถามทั่วไป</small>
+                </button>
+            </div>
+            <div id="startButtons">
+                <button class="btn primary pulse" id="startNow">เริ่มทันที</button>
+                <button class="btn" id="openLeaderboard">ดูอันดับ</button>
+            </div>
+            <small class="muted">Welcome
+            </small>
+        </section>
+
+        <div class="grid" id="gameGrid" style="display:none">
+            <section class="panel" style="position:relative;">
+                <div class="pause-overlay" id="pauseOverlay">
+                    <div>
+                        <h2>เกมหยุดชั่วคราว</h2>
+                        <p>กดปุ่ม <strong>เล่นต่อ</strong> เพื่อไปต่อ</p>
+                        <button class="btn primary" id="btnResume">เล่นต่อ</button>
+                    </div>
+                </div>
+
+                <div id="quizModeUI" class="quiz-mode-ui">
+                    <div id="combo-message"></div>
+                    <div class="question-card">
+                        <p class="question-text" id="qText">…</p>
+                        <div class="meta">
+                            <span>หมวด: <strong id="qTopic">พันธะ</strong></span>
+                            <span>ระดับ: <strong id="qLevel">1</strong></span>
+                            <span>ข้อที่ <strong id="qIndex">1</strong>/<span id="qTotal">1</span></span>
+                        </div>
+                        <div class="answers" id="answers"></div>
+                    </div>
+                </div>
+
+                <div class="hud">
+                    <div class="panel">
+                        <div class="timer">
+                            <div>⏳ เวลา: <span class="tick" id="time">30.0</span>s</div>
+                            <div>คะแนน: <strong id="score">0</strong></div>
+                        </div>
+                        <div class="bar-wrap" aria-label="แถบเวลาที่ลดลง">
+                            <div class="bar" id="timeBar" style="width:100%"></div>
+                        </div>
+                        <div id="quizHudDetails">
+                            <div class="streak">คอมโบ: <strong id="streak">0</strong> ✖ ตัวคูณ <strong
+                                    id="mult">1.00x</strong></div>
+                            <div class="lifelines">
+                                <button class="lifeline" id="ll5050" title="ตัดตัวเลือกออก 2 ตัว">50/50</button>
+                                <button class="lifeline" id="llHint" title="ใบ้คำ">Hint</button>
+                                <button class="lifeline" id="llFreeze" title="หยุดเวลา 5 วิ">Freeze</button>
+                                <button class="lifeline" id="llSkip" title="ข้ามคำถาม">Skip</button>
+                                <button class="lifeline" id="llTimeWarp" title="เพิ่มเวลา">Time Warp</button>
+                                <button class="lifeline" id="llPointMult" title="ตัวคูณคะแนน">2X Points</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <div class="stat"><span>ระดับเลเวล</span> <strong id="level">1</strong></div>
+                        <div class="stat"><span>เหลือคำถามในด่าน</span> <strong id="remain">0</strong></div>
+                        <div class="stat"><span>ตอบถูกทั้งหมด</span> <strong id="correct">0</strong></div>
+                        <div class="stat"><span>ตอบผิดทั้งหมด</span> <strong id="wrong">0</strong></div>
+                        <div class="leader" id="leaderMini"></div>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="panel">
+                <h2>🏆 ความสำเร็จ</h2>
+                <div id="achievements"></div>
+                <h2 style="margin-top:18px">📝 บันทึกเหตุการณ์</h2>
+                <div id="log"
+                    style="height:220px;overflow:auto;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px;background:rgba(255,255,255,.03)">
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <dialog id="dlgHelp">
+        <div class="modal-head"><strong>วิธีเล่น</strong><button class="btn ghost" data-close>ปิด</button></div>
+        <div class="modal-body">
+            <ol>
+                <li>กด <strong>เริ่มเกมใหม่</strong> เพื่อเลือกโหมดเกมที่คุณต้องการ</li>
+                <li><strong>โหมดควิซ:</strong> มีเวลาจำกัดในการตอบคำถามแต่ละข้อ, ตอบถูกติดต่อกันจะเพิ่มคอมโบ/ตัวคูณคะแนน
+                </li>
+                <li>ใช้พาวเวอร์อัป: <code>50/50</code> <code>Hint</code> <code>Freeze</code> <code>Skip</code>
+                    ได้อย่างละ 1
+                    ครั้งต่อรอบ (เฉพาะโหมดควิซ)</li>
+                <li>เก็บคะแนน สร้างสถิติ และติดอันดับใน <strong>Leaderboard</strong></li>
+                <li>ปุ่มลัดคีย์บอร์ด: <kbd>1</kbd>–<kbd>4</kbd> เลือกคำตอบ, <kbd>H</kbd> Hint, <kbd>F</kbd> Freeze,
+                    <kbd>S</kbd>
+                    Skip, <kbd>X</kbd> 50/50, <kbd>P</kbd> หยุดเกม (เฉพาะโหมดควิซ)
+                </li>
+            </ol>
+        </div>
+    </dialog>
+
+    <dialog id="dlgSettings">
+        <div class="modal-head"><strong>ตั้งค่า</strong><button class="btn ghost" data-close>ปิด</button></div>
+        <div class="modal-body">
+            <div class="stat"><label>เสียงดนตรี</label><input type="range" min="0" max="1" step="0.01" id="volMusic">
+            </div>
+            <div class="stat"><label>เสียงเอฟเฟกต์</label><input type="range" min="0" max="1" step="0.01" id="volSfx">
+            </div>
+            <div class="stat"><label>ธีมสี</label>
+                <select id="theme">
+                    <option value="classic">Classic</option>
+                    <option value="sunset">Sunset</option>
+                    <option value="forest">Forest</option>
+                </select>
+            </div>
+            <div class="stat"><label>ระดับเริ่มต้น</label>
+                <select id="startLevel">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+            </div>
+            <p class="muted">ขอให้สนุกกับการเล่นตอบคำถาม :3</p>
+        </div>
+    </dialog>
+
+    <dialog id="dlgLeaderboard">
+        <div class="modal-head"><strong>Leaderboard</strong><button class="btn ghost" data-close>ปิด</button>
+        </div>
+        <div class="modal-body">
+            <div class="leader main-leaderboard" id="leaderBoard"></div>
+        </div>
+    </dialog>
+
+    <dialog id="dlgGameover">
+        <div class="modal-head"><strong>จบเกม</strong><button class="btn ghost" data-close>ปิด</button></div>
+        <div class="modal-body">
+            <p id="finalSummary">สรุปผล…</p>
+            <div class="stat"><span>คะแนนรวม</span><strong id="finalScore">0</strong></div>
+            <div class="stat"><span>เวลาที่เหลือ</span><strong id="finalTime">0.0s</strong></div>
+            <div class="stat"><span>คอมโบสูงสุด</span><strong id="finalBestStreak">0</strong></div>
+            <div class="stat"><span>ตอบถูก</span><strong id="finalCorrect">0</strong></div>
+            <div class="stat"><span>ตอบผิด</span><strong id="finalWrong">0</strong></div>
+            <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+                <input id="playerName" placeholder="ใส่ชื่อสำหรับบันทึกอันดับ"
+                    style="flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:#0c1430;color:var(--text)" />
+                <button class="btn primary" id="saveScore">บันทึกคะแนน</button>
+                <button class="btn" id="playAgain">เล่นอีกครั้ง</button>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog id="dlgNextLevel">
+        <div class="modal-head"><strong>ผ่านด่าน!</strong></div>
+        <div class="modal-body" style="text-align:center;">
+            <p id="nextLevelSummary">สรุปผลด่านที่แล้ว...</p>
+            <div class="stat"><span>คะแนนด่านนี้</span><strong id="levelScore">0</strong></div>
+            <div class="stat"><span>คอมโบสูงสุด</span><strong id="levelBestStreak">0</strong></div>
+            <div class="stat"><span>ตอบถูก</span><strong id="levelCorrect">0</strong></div>
+            <div style="margin-top: 20px;">
+                <button class="btn primary" id="btnContinue">ไปต่อด่านต่อไป</button>
+                <button class="btn" id="btnEndGame">พอแค่นี้</button>
+                <div id="achievements"></div>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog id="customAlertDialog" class="alert-dialog">
+        <div class="modal-head">
+            <strong id="alertTitle"></strong>
+            <button class="btn ghost" data-close>ปิด</button>
+        </div>
+        <div class="modal-body">
+            <p id="alertMessage"></p>
+        </div>
+    </dialog>
+
+    <dialog id="customConfirmDialog" class="alert-dialog">
+        <div class="modal-head">
+            <strong id="confirmTitle"></strong>
+        </div>
+        <div class="modal-body">
+            <p id="confirmMessage"></p>
+            <div style="margin-top: 20px; display: flex; justify-content: flex-end; gap: 10px;">
+                <button class="btn ghost" id="confirmCancel">ยกเลิก</button>
+                <button class="btn danger" id="confirmOk">ยืนยัน</button>
+            </div>
+        </div>
+    </dialog>
+
+    <audio id="bgm" src="Nebula - The Grey Room _ Density & Time.mp3" preload="auto"></audio>
+    <audio id="sfxRight" src="data:audio/mp3;base64,//uQZAAAAAAAAAAA..." preload="auto"></audio>
+    <audio id="sfxWrong" src="data:audio/mp3;base64,//uQZAAAAAAAAAAA..." preload="auto"></audio>
+    <audio id="sfxTick" src="data:audio/mp3;base64,//uQZAAAAAAAAAAA..." preload="auto"></audio>
+    <audio id="sfxTimeWarp" src="data:audio/mp3;base64,//uQZAAAAAAAAAAAAAAAAAAAA..." preload="auto"></audio>
+    <audio id="sfxPowerup" src="data:audio/mp3;base64,//uQZAAAAAAAAAAAAAAAAAAAA..." preload="auto"></audio>
+
+    <script src="Quiz.js"></script>
+</body>
+
+</html
